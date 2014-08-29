@@ -24,4 +24,4 @@ There are several options to configure the IsoApplet by modifing the source file
 
 ***
 
-Finally, you can proceed with building the applet.
+Finally, you can proceed with [building the applet](https://github.com/philipWendland/IsoApplet/wiki/Build).
