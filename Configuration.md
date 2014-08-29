@@ -1,4 +1,3 @@
-# Configuration
 There are several options to configure the IsoApplet by modifing the source files prior to compilation.
 
 ## IsoApplet.java
