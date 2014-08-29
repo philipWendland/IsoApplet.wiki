@@ -20,7 +20,7 @@ int the IsoApplet directory. The pki file to install on the smartcard will be lo
 ```
 IsoApplet/dist/net/pwendland/javacard/pki/javacard/pki.cap
 ```
-Ant will automatically copy the Java Card export files from $JC_HOME/api_export_files to a new classes-directory in the working directory.
+Ant will automatically copy the Java Card API export files from $JC_HOME/api_export_files to a new classes-directory in the working directory.
 
 
 To clean the working directory, invoke `$ ant clean`.
