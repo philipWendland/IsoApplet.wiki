@@ -51,6 +51,6 @@ pkcs15-tool --change-pin
 pkcs15-tool --unblock-pin
 ```
 
-### Erase card
+### Reset the applet
 There is no option to completely reset the applet to the pre-initialisation state. You can easily [reinstall the applet](https://github.com/philipWendland/IsoApplet/wiki/Installation) to accomplish this.
 
