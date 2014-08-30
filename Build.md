@@ -26,4 +26,4 @@ Ant will automatically copy the Java Card API export files from $JC_HOME/api_exp
 To clean the working directory, invoke `$ ant clean`.
 
 ***
-Finally, you can proceed with the installation of the applet.
+Finally, you can proceed with the [installation of the applet](https://github.com/philipWendland/IsoApplet/wiki/Installation).
