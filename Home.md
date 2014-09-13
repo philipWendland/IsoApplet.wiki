@@ -16,5 +16,7 @@ The OpenSC fork that includes the IsoApplet driver is located [here](https://git
 
 The upsteam version can be found [here](https://github.com/OpenSC/OpenSC). Take a look at the [OpenSC upstream wiki](https://github.com/OpenSC/OpenSC/wiki) for more information!
 
+What now? You might want to start with the [configuration of the applet](https://github.com/philipWendland/IsoApplet/wiki/Configuration).
+
 
 
