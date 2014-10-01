@@ -19,4 +19,4 @@ release_context
 
 If you have other cards or if this does not work, the first place to visit would be the [GPShell wiki](http://sourceforge.net/p/globalplatform/wiki/Home/).
 
-If the installation was successful, you can start [initializing the applet](https://github.com/philipWendland/IsoApplet/wiki/Initialisation).
+If the installation was successful, you can start [initializing the applet](https://github.com/philipWendland/IsoApplet/wiki/Initialization).
