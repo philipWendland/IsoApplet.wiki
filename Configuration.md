@@ -3,7 +3,7 @@ There are several options to configure the IsoApplet by modifying the source fil
 ## IsoApplet.java
 
 ### PIN
-* `PIN_MAX_TRIES` (defaul: 3): This option determines how many failed attempts to verify the PIN are necessary to block the PIN. If the PIN is blocked, it has to be unlocked again using the PUK. If you change this option and use OpenSC with the Applet, update src/pkcs15init/isoApplet.profile as well to reflect the changes and reinstall OpenSC.
+* `PIN_MAX_TRIES` (default: 3): This option determines how many failed attempts to verify the PIN are necessary to block the PIN. If the PIN is blocked, it has to be unlocked again using the PUK. If you change this option and use OpenSC with the Applet, update src/pkcs15init/isoApplet.profile as well to reflect the changes and reinstall OpenSC.
 * `PIN_MIN_LENGTH` (default: 4): This option determines the minimum allowed length of the PIN. If you change this option and use OpenSC with the Applet, update src/pkcs15init/isoApplet.profile as well to reflect the changes and reinstall OpenSC.
 * `PIN_MAX_LENGTH` (default: 16): This option determines the maximum allowed length of the PIN. If you change this option and use OpenSC with the Applet, update src/pkcs15init/isoApplet.profile as well to reflect the changes and reinstall OpenSC.
 
