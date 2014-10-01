@@ -9,7 +9,7 @@ to create the PKCS#15 file structure in the applet's filesystem. It will ask for
 
 ### Generate keys
 
-At the moment, only 2048 Bit RSA keys are supported by the OpenSC driver, allthough the applet also supports different Elliptic curves.
+At the moment, 2048 Bit RSA keys and the ECC curves BrainpoolP192R1 ("ec/brainpoolP192r1") and Prime256v1 ("ec/prime256v1") are supported. Note however that ECC does not support decryption, only signing.
 ```
 pkcs15-init --generate-key "rsa/2048" --auth-id "FF" --label "myKey" --id "1"
 ```
