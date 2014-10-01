@@ -1,4 +1,4 @@
-Before the applet can be used, it must be initialised. OpenSC with the corresponding driver (https://github.com/philipWendland/OpenSC) must be installed to complete this procedure.
+Before the applet can be used, it must be initialized. OpenSC with the corresponding driver (https://github.com/philipWendland/OpenSC) must be installed to complete this procedure.
 
 ### Create the PKCS#15 file structure
 This step cannot be skipped. Use 
@@ -24,7 +24,7 @@ Finally, you may want to read the corresponding public key from the filesystem w
 ```
 pkcs15-tool --read-public-key "01" --output "publicKey.pem"
 ```
-You can, of course, also generate more than one keypair!
+You can, of course, also generate more than one key pair!
 
 ### Uploading uninterpreted data
 You may upload uninterpreted files, e.g. configuration files. If the data should be protected by the user PIN, use
@@ -52,5 +52,5 @@ pkcs15-tool --unblock-pin
 ```
 
 ### Reset the applet
-There is no option to completely reset the applet to the pre-initialisation state. You can easily [reinstall the applet](https://github.com/philipWendland/IsoApplet/wiki/Installation) to accomplish this.
+There is no option to completely reset the applet to the pre-initialization state. You can easily [reinstall the applet](https://github.com/philipWendland/IsoApplet/wiki/Installation) to accomplish this.
 
