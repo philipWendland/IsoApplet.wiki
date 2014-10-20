@@ -12,7 +12,7 @@ possible to save data according to the PKCS#15 standard. The applet aims to be c
 There is also a OpenSC driver for that applet, so that the applet can be used 
 and initialized with that library. OpenSC presents an abstract interface (PKCS#11) to host-side 
 applications and supports many different smartcards.
-The OpenSC fork that includes the IsoApplet driver is located [here](https://github.com/philipWendland/OpenSC).
+The OpenSC fork that includes the IsoApplet driver is located [here](https://github.com/philipWendland/OpenSC). **Please note:** For now, please use the "master-fixed" branch which includes necessary upstream fixes.
 
 The upstream version can be found [here](https://github.com/OpenSC/OpenSC). Take a look at the [OpenSC upstream wiki](https://github.com/OpenSC/OpenSC/wiki) for more information!
 
