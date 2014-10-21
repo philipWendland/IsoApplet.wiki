@@ -4,7 +4,7 @@ This page describes the build process of IsoApplet.
 Following requirements must be fulfilled in order to be able to compile and build the binary.
 
 ### Java Card SDK 
-You have to use version 2.2.2 which can be fount at oracle.com. Follow the installation instructions carefully. Most importantly, the environment variable JC_HOME must be properly set. Building with newer versions is untested.
+You have to use version 2.2.2 which can be found at oracle.com. Follow the installation instructions carefully. Most importantly, the environment variable JC_HOME must be properly set. Building with newer versions is untested.
 
 ### Apache ant
 Ant is used as the build tool for this project. Additionally, the Java Card ant-tasks must be installed for ant (the "jctasks.jar" file, i.e. copy $JC_HOME/ant-tasks/lib/jctasks.jar to $ANT_HOME/lib).
