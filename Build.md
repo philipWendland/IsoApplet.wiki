@@ -16,7 +16,7 @@ There is a simple ant build script that can be used without any IDE. Just invoke
 ```
 $ ant
 ```
-int the IsoApplet directory. The pki.cap-file to install on the smartcard will be located at 
+in the IsoApplet directory. The pki.cap-file to install on the smartcard will be located at 
 ```
 IsoApplet/dist/net/pwendland/javacard/pki/javacard/pki.cap
 ```
