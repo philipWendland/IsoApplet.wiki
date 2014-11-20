@@ -6,6 +6,7 @@ The "API version" of the applet is returned when the applet is being selected. I
 
 | Version (Major.Minor) | Date          | Relevant changes |
 | ------------- | ------------- | ------------- |
+| 00.05         | 2014/11/20    | Simplified RSA private key import |
 | 00.04         | 2014/10/28    | ECC key-gen: host sends curve parameters |
 | 00.03         | 2014/10/17    | Private key import |
 | 00.02         | 2014/09/29    | ECC key-gen: better debugging if failed |
