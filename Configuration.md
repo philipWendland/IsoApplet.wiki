@@ -1,4 +1,4 @@
-There are several options to configure the IsoApplet by modifying the source files prior to compilation.
+There are several options to configure the IsoApplet by modifying the source files prior to compilation. If you are satisfied with the default configuration, there is no need to compile the applet itself.
 
 ## IsoApplet.java
 
