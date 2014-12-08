@@ -9,11 +9,16 @@ to create the PKCS#15 file structure in the applet's filesystem. It will ask for
 
 ### Generate keys
 
-At the moment, 2048 Bit RSA keys and the ECC curves BrainpoolP192R1 ("ec/brainpoolP192r1") and Prime256v1 ("ec/prime256v1") are supported. Note however that ECC does not support decryption, only signing.
+#### Chose a key type and length
+
+At the moment, 2048 Bit RSA keys and different ECC curves are supported. Note however that ECC does not support decryption, only signing. Only very recent versions of the Java Card API allow to sign pre-calculated hashes (3.0.4 - as far as I can tell there are no smartcards available that support this). If you use ECDSA, all the data to be signed will be sent to the card. If you want to create an EC key, you should first find out which field lengths are supported by your smartcard. The [JavaCard support test project](http://www.fi.muni.cz/~xsvenda/jcsupport.html) project might be a good starting point. You can also have a look at the specification of your card or just try generating EC keys with the IsoApplet. The IsoApplet supports FP curves up to 521 bit. Please note that OpenSC currently only supports curves up to 384 bit. Additionally, I do not have a smartcard that I can use to test 384 bit curves or higher. If you know where one can obtain unlocked cards, please [contact me](https://github.com/philipWendland/IsoApplet/wiki/Contact).
+
+#### Key generation process
+
 ```
 pkcs15-init --generate-key "rsa/2048" --auth-id "FF" --label "myKey" --id "1"
 ```
-will generate a key with the label "myKey" and the ID 1. Use the additional parameter `-u decrypt` if you want to use the key for decryption. The generation may take some time. Also, the time may vary from key to key. Tests have shown results up to 2.5 minutes.
+will generate a key with the label "myKey" and the ID 1. Use the additional parameter `-u decrypt` if you want to use the key for decryption. The generation may take some time. Also, the time may vary from key to key. Tests have shown results up to 2.5 minutes. Other key options are ec/brainpoolP192r1, ec/brainpoolP224r1, ec/brainpoolP256r1, ec/brainpoolP320r1, ec/prime192r1 (aka secp192r1, ansiX9p192r1), ec/prime256v1 (aka secp256r1, ansiX9p256r1), prime384v1 (aka secp384r1, ansiX9p384r1).
 
 Check the existence of the key after the generation had been completed with
 ```
