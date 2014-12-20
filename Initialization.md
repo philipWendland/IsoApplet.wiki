@@ -13,6 +13,8 @@ to create the PKCS#15 file structure in the applet's filesystem. It will ask for
 
 At the moment, 2048 Bit RSA keys and different ECC curves are supported. Note however that ECC does not support decryption, only signing. Only very recent versions of the Java Card API allow to sign pre-calculated hashes (3.0.4 - as far as I can tell there are no smartcards available that support this). If you use ECDSA, all the data to be signed will be sent to the card. If you want to create an EC key, you should first find out which field lengths are supported by your smartcard. The [JavaCard support test project](http://www.fi.muni.cz/~xsvenda/jcsupport.html) project might be a good starting point. You can also have a look at the specification of your card or just try generating EC keys with the IsoApplet. The IsoApplet supports FP curves up to 521 bit. Please note that OpenSC currently only supports curves up to 384 bit. Additionally, I do not have a smartcard that I can use to test 384 bit curves or higher. If you know where one can obtain unlocked cards, please [contact me](https://github.com/philipWendland/IsoApplet/wiki/Contact).
 
+If you did chose which key type to use, please do some tests before deploying anything. If you run into problems, you can [contact me](https://github.com/philipWendland/IsoApplet/wiki/Contact).
+
 #### Key generation process
 
 ```
