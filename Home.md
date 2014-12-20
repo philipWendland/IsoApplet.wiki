@@ -6,7 +6,7 @@ As the private key is exclusively being stored on the smartcard and is used for 
 
 Additionally, the applet emulates a filesystem that makes it
 possible to save data according to the PKCS#15 standard. The applet aims to be compatible with the ISO 
-7816 standard. 
+7816 standard, but some comprimises need to be made. 
 
 ### OpenSC driver
 There is also a OpenSC driver for the IsoApplet. OpenSC presents an abstract interface (PKCS#11) to host-side 
