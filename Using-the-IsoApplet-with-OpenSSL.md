@@ -13,14 +13,10 @@ with OpenSC.
     for use with the IsoApplet. Make sure to initialize the applet with a PIN and PUK.
   - Generate a 2048 bit RSA key. The following example generates a private key
     that is to be used for signing. Other possibilities are "decrypt" or "sign,decrypt".
-    {% highlight text %}
-    pkcs15-init --generate-key "rsa/2048" --key-usage "sign" --id "1" --auth-id "FF" --label "OpenSSL test key"
-    {% endhighlight %}
+    `pkcs15-init --generate-key "rsa/2048" --key-usage "sign" --id "1" --auth-id "FF" --label "OpenSSL test key"`
   - You should now be able to verify that your new keypair is present by using `pkcs15-tool --dump`.
   - Extract the public key from your smartcard: 
-    {% highlight text %}
-    pkcs15-tool  --read-public-key "1" --output "smartcard-OpenSSL-pubkey.pem"
-    {% endhighlight %}
+    `pkcs15-tool  --read-public-key "1" --output "smartcard-OpenSSL-pubkey.pem"`
 
 ### Installing additional libraries and engines
 You need `libp11` ([source code](https://github.com/OpenSC/libp11))  and 
