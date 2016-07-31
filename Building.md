@@ -45,4 +45,4 @@ You can then build the applet by invoking `ant` as well.
 
 ---
 
-Finally, you can proceed with the [installation of the applet]({% post_url 2014-12-21-IsoApplet-installation %}).
+Finally, you can proceed with the [installation of the applet](https://github.com/philipWendland/IsoApplet/wiki/Installation-of-the-IsoApplet).
