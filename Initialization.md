@@ -98,5 +98,5 @@ There are two different options to change the PIN:
 
 ### Reset the applet
 There is no option to completely reset the applet to the pre-initialization
-state. You can easily [reinstall the applet]({% post_url 2014-12-21-IsoApplet-installation %}) 
+state. You can easily [reinstall the applet](https://github.com/philipWendland/IsoApplet/wiki/Installation-of-the-IsoApplet) 
 to accomplish this.
