@@ -7,9 +7,7 @@ with it should be fairly easy.
     and follow the instructions describing how to set up your drivers and smartcard
     for use with the IsoApplet. Make sure to initialize the applet with a PIN and PUK.
   - Generate a 2048 bit RSA key that is to be used for signing:  
-    {% highlight text %}
-    pkcs15-init --generate-key "rsa/2048" --key-usage "sign" --id "1" --auth-id "FF" --label "OpenSSH authentication key"
-    {% endhighlight %}
+    `pkcs15-init --generate-key "rsa/2048" --key-usage "sign" --id "1" --auth-id "FF" --label "OpenSSH authentication key"`
   - You should now be able to verify that your new keypair is present by using `pkcs15-tool --dump`.
   - Extract your public SSH key from your smartcard:  
     `pkcs15-tool  --read-ssh-key "1" --output "id_smartcard_1.pub"`
