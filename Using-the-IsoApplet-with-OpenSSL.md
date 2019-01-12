@@ -2,31 +2,30 @@
 This post describes how to use OpenSSL with your smartcard using the IsoApplet.
 
 ## Preparations
-You need to do several preparations before starting to use OpenSSL. The first
-part is to set up your smartcard and generate keys. The second part is to
-install additional libraries and engines that are needed by OpenSSL when used
+You need to do several preparations before starting to use OpenSSL.
+The first part is to set up your smartcard and generate keys.
+The second part is to install additional libraries and engines that are needed by OpenSSL when used
 with OpenSC.
 
 ### Smartcard and keys
   - Please see the documentation in this wiki 
     and follow the instructions describing how to set up your drivers and smartcard
     for use with the IsoApplet. Make sure to initialize the applet with a PIN and PUK.
-  - Generate a 2048 bit RSA key. The following example generates a private key
-    that is to be used for signing. Other possibilities are "decrypt" or "sign,decrypt".
+  - Generate a 2048 bit RSA key. The following example generates a private key that is to be used for signing.
+    Other possibilities are "decrypt" or "sign,decrypt".  
     `pkcs15-init --generate-key "rsa/2048" --key-usage "sign" --id "1" --auth-id "FF" --label "OpenSSL test key"`
   - You should now be able to verify that your new keypair is present by using `pkcs15-tool --dump`.
-  - Extract the public key from your smartcard: 
+  - Extract the public key from your smartcard:  
     `pkcs15-tool  --read-public-key "1" --output "smartcard-OpenSSL-pubkey.pem"`
 
 ### Installing additional libraries and engines
-You need `libp11` ([source code](https://github.com/OpenSC/libp11))  and 
-`engine_pkcs11` ([source code](https://github.com/OpenSC/engine_pkcs11)) 
-if you want OpenSSL to use your smartcard. OpenSSL allows you to source 
-out cryptographic functions using engines. This is why engine_pkcs11, 
-an engine designed to be used for different PKCS#11 providers, is needed. 
-[Libp11](https://github.com/OpenSC/libp11/wiki) is a wrapper library for 
-PKCS#11 using a re-written Open Source PKCS#11 header file. Both are probably
-available from your operating system's repositories, so please check that
+You need `libp11` ([source code](https://github.com/OpenSC/libp11)), which includes `engine_pkcs11`, and `pk11-kit`.
+You might need to configure the OpenSC module like shown [here](https://p11-glue.github.io/p11-glue/p11-kit/manual/config-example.html).
+
+OpenSSL allows you to source out cryptographic functions using engines.
+This is why engine_pkcs11, an engine designed to be used for different PKCS#11 providers, is needed. 
+[Libp11](https://github.com/OpenSC/libp11/wiki) is a wrapper library for PKCS#11 using a re-written Open Source PKCS#11 header file.
+Both are probably available from your operating system's repositories, so please check that
 before trying to build from source.
 
 ## Using OpenSSL
@@ -42,13 +41,9 @@ First, we create a simple text file containing random numbers and characters:
 
 As a next step we try to sign the file using the private key that we generated
 directly on the smartcard ealier.
-`slot_1-id_1` tells openssl to use the smartcard in slot 1 and the private key
-with the ID 1.
+The `private-key-label` is the label used when generating the private key on the smart card (`pkcs15-init --label 'xyz'` flag).
 
-    openssl
-    engine -t dynamic -pre SO_PATH:/usr/lib/engines/engine_pkcs11.so -pre ID:pkcs11 -pre LIST_ADD:1 -pre LOAD -pre MODULE_PATH:/usr/lib/opensc-pkcs11.so
-    dgst -engine pkcs11 -sign slot_1-id_1 -keyform engine -sha256 -out signature.bin textToSign.txt
-    quit
+    openssl dgst -engine pkcs11 -sign "pkcs11:object=private-key-label;type=private;pin-value=0000" -keyform ENGINE -sha256 -out signature textToSign.txt
 
 You should now be able to verify (output: `Verified OK`) the signature using the extracted public key:
 
@@ -58,9 +53,10 @@ You should now be able to verify (output: `Verified OK`) the signature using the
 To create a self-signed certificate, use something similar to this: 
 
     openssl
-    engine -t dynamic -pre SO_PATH:/usr/lib/engines/engine_pkcs11.so -pre ID:pkcs11 -pre LIST_ADD:1 -pre LOAD -pre MODULE_PATH:/usr/lib/opensc-pkcs11.so
-    req -engine pkcs11 -new -key slot_1-id_1 -keyform engine -out request.pem -text -x509 -subj "/CN=Your Name"
-    x509 -engine pkcs11 -signkey slot_1-id_1 -keyform engine -in request.pem -out certificate.pem
+    req -engine pkcs11 -new -key "pkcs11:object=private-key-label;type=private" -keyform ENGINE -out request.pem -text -x509 -subj "/CN=Your Name"
+    x509 -engine pkcs11 -signkey "pkcs11:object=private-key-label;type=private" -keyform ENGINE -in request.pem -out certificate.pem
+    quit
 
-The `req` command creates a certificate request. The `x509` command
-(self-)signs the certificate request using the same private as for the request and creates a certificate.pem file. The request.pem can also be signed by other authorities.
+The `req` command creates a certificate request.
+The `x509` command (self-)signs the certificate request using the same private as for the request and creates a certificate.pem file.
+The request.pem can also be signed by other authorities.
