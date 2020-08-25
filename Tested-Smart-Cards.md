@@ -65,6 +65,6 @@ Keep in mind that I can not personally verify the results of user reported smart
     My card seems to have a bug with the ALG_RSA_PKCS1 algorithm, using the public key padding scheme on private key operations. 
     This renders it unusable with the IsoApplet. Feitian acknowledged this bug and sent me test cards with a newer firmware and a different ATR (see above: Feitian JavaCos A40 (new firmware)).
 
-  - ACOSJ 40K Dual
-    ATR: `3B 69 00 02 41 43 4F 53 4A 76 31 30 31`?
+  - ACOSJ 40K Dual  
+    ATR: `3B 69 00 02 41 43 4F 53 4A 76 31 30 31`?  
     This card has reportedly an issue with [getOffsetCData()](https://github.com/philipWendland/IsoApplet/issues/14#issuecomment-501575324). Workaround is possible, but card-specific fixes for firmware issues won't be part of upstream IsoApplet.
